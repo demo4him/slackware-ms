@@ -6,7 +6,7 @@
 # Define paths according to requirements
 LAUNCHER_DIR="$HOME/.local/share/applications"
 LAUNCHER_FILE="$LAUNCHER_DIR/flathub.desktop"
-ICON_PATH="/home/kituri/slackware/desktop/icons/flathub.png"
+ICON_PATH="/home/kituri/slack-var/icons/flathub.png"
 
 # Ensure the destination directory exists (KISS: fail-safe)
 mkdir -p "$LAUNCHER_DIR"

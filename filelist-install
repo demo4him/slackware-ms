@@ -1,0 +1,16 @@
+sudo tee /usr/share/applications/filelist.desktop > /dev/null << 'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FileList
+Comment=Deschide FileList in browser
+Exec=xdg-open "https://filelist.io/login.php"
+Icon=/home/kituri/slack-var/icons/filelist.png
+Terminal=false
+StartupNotify=true
+Categories=GTK;Internet;Network;
+MimeType=text/html;text/xml;application/xhtml+xml;
+EOF
+
+# Actualizeaza baza de date a meniului pentru XFCE Whisker Menu
+sudo update-desktop-database /usr/share/applications 2>/dev/null

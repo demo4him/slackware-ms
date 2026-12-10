@@ -1,0 +1,132 @@
+Slackware 15.0 - Kernel backup and repair
+==========================================
+
+The Kernel_Generic.sh script now creates a versioned backup after the
+kernel and initrd have been successfully installed.
+
+Backup location:
+  /boot/kernel-backups/<KERNEL_VERSION>/
+
+Expected files:
+  vmlinuz-<KERNEL_VERSION>
+  System.map-<KERNEL_VERSION>
+  config-<KERNEL_VERSION>
+  initrd-<KERNEL_VERSION>.gz
+
+NORMAL TEST
+-----------
+After installation, test the new kernel from GRUB.
+Keep the backup until the new kernel has booted successfully.
+
+IF THE NEW KERNEL DOES NOT BOOT
+--------------------------------
+1. Boot the previous working kernel from GRUB.
+2. Become root.
+3. Check the backup:
+     ls -lh /boot/kernel-backups/<KERNEL_VERSION>/
+
+4. Restore the kernel files:
+     cp -a /boot/kernel-backups/<KERNEL_VERSION>/vmlinuz-<KERNEL_VERSION> /boot/
+     cp -a /boot/kernel-backups/<KERNEL_VERSION>/System.map-<KERNEL_VERSION> /boot/
+     cp -a /boot/kernel-backups/<KERNEL_VERSION>/config-<KERNEL_VERSION> /boot/
+
+5. Restore the initrd:
+     cp -a /boot/kernel-backups/<KERNEL_VERSION>/initrd-<KERNEL_VERSION>.gz /boot/
+     ln -sfn initrd-<KERNEL_VERSION>.gz /boot/initrd.gz
+
+6. Regenerate GRUB:
+     grub-mkconfig -o /boot/grub/grub.cfg
+
+7. Reboot and select the restored kernel.
+
+LIVECD REPAIR
+-------------
+If Slackware itself does not boot, mount the Slackware root partition,
+then use the same files under:
+
+  /boot/kernel-backups/<KERNEL_VERSION>/
+
+Do not delete the backup until the new kernel has been tested successfully.
+
+NOTE
+----
+The backup is created only after mkinitrd succeeds. If kernel compilation,
+module installation, or initrd generation fails, the script stops before
+creating a misleading backup.
+
+
+****************************************************************************
+# Slackware 15.0 - Backup și repararea kernelului
+
+Scriptul `Kernel_Generic.sh` creează acum un backup cu versiune după ce kernelul și initrd-ul au fost instalate cu succes.
+
+**Locația backupului:**
+
+```text
+/boot/kernel-backups/<KERNEL_VERSION>/
+```
+
+**Fișiere așteptate:**
+
+```text
+vmlinuz-<KERNEL_VERSION>
+System.map-<KERNEL_VERSION>
+config-<KERNEL_VERSION>
+initrd-<KERNEL_VERSION>.gz
+```
+
+## TEST NORMAL
+
+După instalare, testează noul kernel din GRUB.
+
+Păstrează backupul până când noul kernel a pornit cu succes.
+
+## DACĂ NOUL KERNEL NU PORNEȘTE
+
+1. Pornește kernelul anterior, funcțional, din GRUB.
+2. Devino `root`.
+3. Verifică backupul:
+
+```bash
+ls -lh /boot/kernel-backups/<KERNEL_VERSION>/
+```
+
+4. Restaurează fișierele kernelului:
+
+```bash
+cp -a /boot/kernel-backups/<KERNEL_VERSION>/vmlinuz-<KERNEL_VERSION> /boot/
+cp -a /boot/kernel-backups/<KERNEL_VERSION>/System.map-<KERNEL_VERSION> /boot/
+cp -a /boot/kernel-backups/<KERNEL_VERSION>/config-<KERNEL_VERSION> /boot/
+```
+
+5. Restaurează initrd-ul:
+
+```bash
+cp -a /boot/kernel-backups/<KERNEL_VERSION>/initrd-<KERNEL_VERSION>.gz /boot/
+ln -sfn initrd-<KERNEL_VERSION>.gz /boot/initrd.gz
+```
+
+6. Regenerează configurația GRUB:
+
+```bash
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+7. Repornește sistemul și selectează kernelul restaurat.
+
+## REPARARE FOLOSIND LIVECD
+
+Dacă Slackware însuși nu pornește, montează partiția root a Slackware, apoi folosește aceleași fișiere din:
+
+```text
+/boot/kernel-backups/<KERNEL_VERSION>/
+```
+
+**Nu șterge backupul până când noul kernel nu a fost testat cu succes.**
+
+## NOTĂ
+
+Backupul este creat **numai după ce `mkinitrd` se finalizează cu succes**.
+
+Dacă compilarea kernelului, instalarea modulelor sau generarea initrd-ului eșuează, scriptul se oprește înainte de a crea un backup care ar putea induce în eroare.
+

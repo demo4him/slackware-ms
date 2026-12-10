@@ -9,17 +9,17 @@ if [ "$(id -u)" -ne 0 ]; then
     if command -v sudo >/dev/null 2>&1; then
         exec sudo -H "$0" "$@"
     fi
-    printf '%s\n' "Eroare: sudo nu este disponibil. Rulează scriptul ca root."
+    printf '%s\n' "Error: sudo is not available. Run this script as root."
     exit 1
 fi
 
 command -v dialog >/dev/null 2>&1 || {
-    printf '%s\n' "Eroare: dialog nu este instalat."
+    printf '%s\n' "Error: dialog is not installed."
     exit 1
 }
 
 dialog --title "Slackware 15.0 Cleanup" \
-    --yesno "Pornești curățarea sistemului?\n\nVor fi eliminate doar pachetele și fișierele selectate.\n\nNu sunt modificate serviciile rc.d, boot-ul sau blacklist-ul slackpkg." \
+    --yesno "Start system cleanup?\n\nOnly the selected packages and files will be removed.\n\nThe rc.d services, boot configuration, and slackpkg blacklist will not be modified." \
     12 68 || exit 0
 
 PKGS="iw b43-fwcutter broadcom-sta blueman bluetooth-firmware gtk4-demo ibus ibus-hangul scim fcitx5 fcitx5-chinese-addons fcitx5-gtk fcitx5-hangul fcitx5-anthy fcitx5-kkc fcitx5-m17n fcitx5-table-extra fcitx5-table-other fcitx5-lua opencc anthy-unicode fcitx5-qt fcitx5-configtool ibus-anthy ibus-kkc ibus-libpinyin ibus-m17n ibus-table wqy-zenhei-font-ttf sazanami-fonts-ttf sinhala-fonts-ttf lohit-fonts-ttf khmer-fonts-ttf tibetan-fonts-ttf sil-padauk-fonts-ttf font-jis-misc font-daewoo-misc font-cronyx-cyrillic font-mutt-misc xf86-video-voodoo xf86-video-savage xf86-video-neomagic xf86-video-trident xf86-video-sis xf86-video-mach64 xf86-video-r128 xf86-input-joystick xedit xclock xcalc xeyes xload xinput_calibrator mozilla-thunderbird seamonkey soma moc workbone sc jed joe biff+comsat finger talk talk-server popa3d lynx emacs pan pidgin hexchat zenmap xfig hplip gpa xine-ui telnet telnet-server ftp ftp-server compiz fvwm blackbox fluxbox windowmaker twm"
@@ -72,7 +72,7 @@ if [ -d /home/marius ]; then
         name=$(basename "$file")
 
         if grep -qE 'Categories=.*([Dd]evelopment|[Oo]ther)' "$file" 2>/dev/null ||
-           grep -qE 'glade|gtk-demo|gtk3-demo|gtk4-demo|widget-factory|qtavplayer|qmlplayer|gdb|git-gui|kdevelop|assistant|designer|linguist|qdbusviewer|cmake-gui|qv4l2|qvidcap|gpa|KeepassXC|gcdmaster|vulkanCaps|distcc|xman|xterm|uxterm|xine|zenmap|avahi' "$file" 2>/dev/null ||
+           grep -qE 'glade|gtk-demo|gtk3-demo|gtk4-demo|widget-factory|qtavplayer|qmlplayer|gdb|git-gui|kdevelop|assistant|designer|linguist|qdbusviewer|cmake-gui|qv4l2|qvidcap|gpa|KeepassXC|gcdmaster|vulkanCaps|distcc|xman|uxterm|xine|zenmap|avahi' "$file" 2>/dev/null ||
            ! grep -q '^Categories=' "$file" 2>/dev/null; then
             {
                 printf '%s\n' '[Desktop Entry]'
@@ -123,7 +123,7 @@ done
 fc-cache -f >/dev/null 2>&1 || true
 
 dialog --title "Cleanup Complete" \
-    --msgbox "Curățarea Slackware 15.0 s-a încheiat.\n\nServiciile rc.d și proiectele de boot nu au fost modificate." \
+    --msgbox "Slackware 15.0 cleanup is complete.\n\nThe rc.d services and boot configuration have not been modified." \
     10 60
 
 exit 0
