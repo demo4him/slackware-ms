@@ -20,7 +20,7 @@ cat > "$CONFIG" <<'EOF'
 WORKINGDIR=/var/slapt-get
 
 # Protect locally installed GV/Salix/SlackBuild package builds from older official replacements.
-EXCLUDE=^aaa_elflibs,^aaa_base,^devs,^glibc.*,^binutils$,aaa_glibc,^e2fsprogs,^llvm,^rootuser-settings,^zzz-settings.*,-i?86-,^kernel-.*,.*_multilib-.*,^mozilla-firefox.*,.*slackdce,.*SBo,^glib2$,.*-[0-9]+gv.*
+EXCLUDE=^aaa_elflibs,^aaa_base,^devs,^glibc.*,^binutils$,aaa_glibc,^e2fsprogs,^llvm,^rootuser-settings,^zzz-settings.*,-i?86-,^kernel-.*,.*_multilib-.*,^mozilla-firefox.*,.*slackdce,.*SBo,^glib2$,.*-[0-9]+gv.*,^gcc$,^gcc-g\+\+$
 
 SOURCE=https://slackware.uk/slackware/slackware64-15.0/:OFFICIAL
 SOURCE=https://slackware.uk/slackware/slackware64-15.0/patches/:OFFICIAL
